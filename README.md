@@ -28,10 +28,10 @@ The static exercise is in `sections-a-b/`. Enable Pages with a workflow that pub
 
 ## Submission links
 - Repository: https://github.com/Lhekan0234/Learner-Tracker
-- Live Vercel deployment: Pending Vercel import/deployment.
-- Pull request: Add the created PR URL.
-- Vercel preview: Pending Vercel import/deployment.
-- GitHub Pages Sections A and B: Pending Pages configuration.
+- Live Vercel deployment: https://the-learner-tracker.vercel.app/
+- Pull request: https://github.com/Lhekan0234/Learner-Tracker/pull/2
+- Vercel preview: Use the production deployment URL above unless a separate preview deployment URL is supplied.
+- GitHub Pages Sections A and B: Pending confirmation that GitHub Pages is enabled and published.
 
 ## Discovery notes
 See `docs/p1-scope.md`. Conversations are labelled **SIMULATED** and must not be represented as real interviews.
