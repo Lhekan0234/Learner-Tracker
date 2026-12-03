@@ -198,7 +198,9 @@ with check (learner_id = (select auth.uid())
     where m.id = milestone_id and public.is_cohort_member(m.cohort_id, array['learner'])));
 create policy "submissions learner update own" on public.submissions for update
 using (learner_id = (select auth.uid()) and status = 'submitted')
-with check (learner_id = (select auth.uid()) and status = 'submitted');
+with check (learner_id = (select auth.uid()) and status = 'submitted'
+  and exists (select 1 from public.milestones m
+    where m.id = milestone_id and public.is_cohort_member(m.cohort_id, array['learner'])));
 create policy "submissions staff review update" on public.submissions for update
 using ((select public.current_user_role()) = 'administrator'
   or exists (select 1 from public.milestones m
