@@ -1,5 +1,3 @@
 import LearnerDirectory from "@/components/LearnerDirectory";
-
-export default function Page() {
-  return <LearnerDirectory />;
-}
+import AuthGate from "@/components/AuthGate";
+export default function LearnersPage() { return <AuthGate><LearnerDirectory /></AuthGate>; }
