@@ -1,0 +1,13 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import AuthGate from "@/components/AuthGate";
+import { useAuth } from "@/components/AuthProvider";
+import { getSupabase } from "@/lib/supabase";
+
+type Item={id:string;deliverable_url:string;submitted_at:string;milestone:{title:string;cohort_id:string};learner:{full_name:string};};
+export default function ReviewsPage(){const {profile}=useAuth();const [items,setItems]=useState<Item[]>([]);const [feedback,setFeedback]=useState<Record<string,string>>({});const [message,setMessage]=useState("");
+ async function load(){const s=getSupabase();if(!s)return;const {data,error}=await s.from("submissions").select("id,deliverable_url,submitted_at,milestone:milestones(title,cohort_id),learner:profiles!submissions_learner_id_fkey(full_name)").eq("status","submitted").order("submitted_at");if(error)setMessage(error.message);else setItems((data||[]) as unknown as Item[]);}
+ useEffect(()=>{void load();},[]);
+ async function review(e:FormEvent,id:string){e.preventDefault();const s=getSupabase();if(!s||!profile)return;const note=feedback[id]?.trim();if(!note){setMessage("Write milestone-specific feedback before marking reviewed.");return;}const {error:fe}=await s.from("feedback").insert({submission_id:id,instructor_id:profile.id,body:note});if(fe){setMessage(fe.message);return;}const {error}=await s.from("submissions").update({status:"reviewed",reviewed_at:new Date().toISOString()}).eq("id",id);if(error)setMessage(error.message);else{setMessage("Feedback saved and submission marked reviewed.");await load();}}
+ return <AuthGate roles={["administrator","instructor"]}><section className="panel"><p className="eyebrow">INSTRUCTOR WORKSPACE</p><h1>Submission review queue</h1><p className="muted">Review deliverable links and attach feedback to the learner's milestone.</p>{message&&<p className="success-message" role="status">{message}</p>}{items.map(item=><article className="milestone-card" key={item.id}><h2>{item.milestone?.title||"Milestone"}</h2><p><strong>{item.learner?.full_name||"Learner"}</strong> · submitted {new Date(item.submitted_at).toLocaleString()}</p><a href={item.deliverable_url} target="_blank" rel="noreferrer">Open deliverable</a><form className="register-form" onSubmit={e=>void review(e,item.id)}><label htmlFor={"feedback-"+item.id}>Feedback</label><textarea id={"feedback-"+item.id} className="text-input" rows={3} value={feedback[item.id]||""} onChange={e=>setFeedback(v=>({...v,[item.id]:e.target.value}))} required/><button className="button button-primary">Save feedback & mark reviewed</button></form></article>)}{items.length===0&&<p className="empty-state">There are no pending submissions.</p>}</section></AuthGate>;}
