@@ -1,5 +1,3 @@
 import AttendanceBoard from "@/components/AttendanceBoard";
-
-export default function Page() {
-  return <AttendanceBoard />;
-}
+import AuthGate from "@/components/AuthGate";
+export default function AttendancePage() { return <AuthGate roles={["administrator","instructor"]}><AttendanceBoard /></AuthGate>; }
