@@ -1,5 +1,3 @@
 import RegisterForm from "@/components/RegisterForm";
-
-export default function Page() {
-  return <RegisterForm />;
-}
+import AuthGate from "@/components/AuthGate";
+export default function RegisterPage() { return <AuthGate roles={["administrator"]}><RegisterForm /></AuthGate>; }
