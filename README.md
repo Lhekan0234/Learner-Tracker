@@ -1,40 +1,56 @@
 # TechDojo Learner Tracker
-A learner attendance and cohort-management frontend built for the Quest 2 submission.
 
-## Features
-- Dashboard with learner totals, average attendance and at-risk count.
-- Learner directory with name filtering and individual profiles.
-- Attendance marking for Present, Absent and Excused.
-- Learner registration with name and Nigerian phone-number validation.
-- Dynamic learner route with a not-found state and a dedicated `loading.tsx`.
-- Plain JavaScript Sections A and B in `sections-a-b/`.
+A role-based cohort operations workspace aligned to the Product Pack PRD.
 
-## Run locally
+## PRD feature areas
+
+- **Role-based access:** Supabase Auth with Administrator, Instructor and Learner profiles. New signups are learners; trusted staff roles are promoted by an administrator through Supabase.
+- **Cohort and roster management:** Administrators create cohorts and assign registered accounts to instructor or learner rosters.
+- **Session attendance:** Instructors create/select cohort sessions and mark learners Present, Absent or Excused. The roster shows live marked count and immediate status feedback.
+- **Milestones and submissions:** Cohort members see milestone requirements and deadlines. Learners submit deliverable URLs and can see Submitted / Reviewed state and feedback.
+- **Review queue:** Instructors review pending deliverable links and attach milestone-specific feedback.
+- **At-risk overview:** Dashboard applies the PRD signal of at least two absences or an overdue milestone without a submission.
+- **Responsive layout:** Core screens use a 600px breakpoint and full-width tap-friendly mobile controls.
+
+## Stack
+
+- Next.js 15.5.29, React 19.1.2, TypeScript
+- Supabase Auth and PostgreSQL with Row Level Security
+
+## Local setup
+
 Requires Node.js 20 or newer.
+
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
-Open http://localhost:3000. Run `npm run typecheck` and `npm run build`.
 
-## Required route check
-Open http://localhost:3000/learners/999. It should display **Learner not found**.
+Set the Supabase project URL and anon/public key in `.env.local`. Do not commit real secrets and never expose a Supabase service-role key in browser code.
 
-## Vercel deployment
-Import `Lhekan0234/Learner-Tracker` into Vercel, choose Next.js, set the production branch to `master`, and deploy. A repository push does not itself create a Vercel deployment; the repository owner must connect the project in Vercel and verify that the deployment is Ready. Add the resulting production and preview URLs here.
+## Supabase setup
 
-## GitHub Pages — Sections A and B
-The static exercise is in `sections-a-b/`. Enable Pages with a workflow that publishes this directory. Expected URL: `https://lhekan0234.github.io/Learner-Tracker/sections-a-b/`. Pages must be enabled in repository settings.
+Follow [docs/supabase-setup.md](docs/supabase-setup.md) and apply all migrations in `supabase/migrations/` in filename order. The database migrations define profiles, cohort membership, sessions, attendance, milestones, submissions, feedback, and RLS authorization.
+
+The app is not fully operational until a real Supabase project is connected, migrations are applied, users are created, staff roles are promoted, and cohort memberships are assigned.
+
+## Validation
+
+```bash
+npm run typecheck
+npm run build
+```
+
+Then run the PRD acceptance checks in [docs/supabase-setup.md](docs/supabase-setup.md), including role isolation, attendance write restrictions, mobile widths (390px and 600px), and the full submission/review flow.
 
 ## Submission links
+
 - Repository: https://github.com/Lhekan0234/Learner-Tracker
-- Live Vercel deployment: https://the-learner-tracker.vercel.app/
-- Pull request: https://github.com/Lhekan0234/Learner-Tracker/pull/2
-- Vercel preview: Use the production deployment URL above unless a separate preview deployment URL is supplied.
-- GitHub Pages Sections A and B: Pending confirmation that GitHub Pages is enabled and published.
+- Deployment: https://the-learner-tracker.vercel.app/
+- PRD implementation branch: feat/prd-complete-learner-tracker
+- PR: created from the implementation branch (see GitHub pull requests)
 
-## Discovery notes
-See `docs/p1-scope.md`. Conversations are labelled **SIMULATED** and must not be represented as real interviews.
+## Learner-owned deliverables
 
-## Learner-owned items
-Complete `docs/ai-use-journal-template.md` after reading and running the code. Your deliberate errors and exact console messages, no-AI drill answers, fixed-component explanation and weekly self-rating must reflect work you personally performed.
+Complete the engineering, AI-use and curriculum journals with your own actual decisions, test observations, and reflections. Do not claim tests were run unless you personally ran them or the CI workflow reports a successful result.

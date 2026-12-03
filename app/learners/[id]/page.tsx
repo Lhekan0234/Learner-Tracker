@@ -1,6 +1,6 @@
 import ProfileView from "@/components/ProfileView";
-
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+import AuthGate from "@/components/AuthGate";
+export default async function LearnerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <ProfileView id={Number(id)} />;
+  return <AuthGate><ProfileView id={id} /></AuthGate>;
 }
