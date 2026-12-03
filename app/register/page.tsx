@@ -1,3 +1,3 @@
-import RegisterForm from "@/components/RegisterForm";
+import Link from "next/link";
 import AuthGate from "@/components/AuthGate";
-export default function RegisterPage() { return <AuthGate roles={["administrator"]}><RegisterForm /></AuthGate>; }
+export default function RegisterPage(){return <AuthGate roles={["administrator"]}><section className="panel form-panel"><p className="eyebrow">ADMINISTRATOR WORKSPACE</p><h1>Register a learner account</h1><p>For security, learner accounts are created through Supabase Authentication rather than a browser-only form. Ask the learner to create an account from the sign-in page. Supabase assigns the Learner role automatically.</p><ol><li>Share the sign-in page with the learner.</li><li>The learner chooses “Create your account” and confirms their email.</li><li>Open Cohort Management and assign the new account to the correct cohort using its profile UUID.</li></ol><Link className="button button-primary" href="/cohorts">Manage cohort roster</Link></section></AuthGate>;}
